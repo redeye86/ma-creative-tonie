@@ -1,0 +1,129 @@
+{
+  "manifest": {
+    "name": "Creative Tonie",
+    "description": "Put tracks of your own music files on official Creative Tonies (Toniebox) through your mytonies account and the unofficial Tonie Cloud interface the mytonies app uses; not meant for TeddyCloud. Only tracks of your own music files are uploaded, never audio of a streaming service. Its page shows your library and the chapters of a tonie side by side: add, rename, remove and reorder them, then save. New tracks can play up to 15 % faster without changing the pitch, so a little more fits on a tonie."
+  },
+  "config_entries": {
+    "username": {
+      "label": "E-mail address",
+      "description": "The e-mail address of your mytonies account."
+    },
+    "password": {
+      "label": "Password",
+      "description": "The password of your mytonies account."
+    }
+  },
+  "setup_flow": {
+    "user": {
+      "title": "Log in to the Tonie Cloud",
+      "description": "Log in with your mytonies account. This plugin is for official Creative Tonies in the Tonie Cloud, not for TeddyCloud. It uses the unofficial Tonie Cloud interface that the mytonies app uses as well. Your Creative Tonies are then managed on the page \"Creative Tonies\" in the main menu. Only tracks of your own music files can be put on a tonie."
+    },
+    "abort": {
+      "no_tonies": "This mytonies account has no Creative Tonie. Add one in the mytonies app first."
+    }
+  },
+  "errors": {
+    "login_failed": "Login to the Tonie Cloud failed. Check e-mail address and password.",
+    "cloud_unreachable": "The Tonie Cloud could not be reached. Try again later.",
+    "no_tonies": "This account has no Creative Tonie.",
+    "no_tracks": "{0} has no playable tracks.",
+    "no_own_files": "{0} is not in your own music files. Only tracks of your own files can be put on a Creative Tonie.",
+    "too_long": "{0} would be {1} minutes long, but holds only {2} minutes.",
+    "too_many_chapters": "{0} would have {1} chapters, but holds only {2}.",
+    "saving": "{0} is being saved. Wait until saving is done.",
+    "draft_changed": "The draft was changed in the meantime. It shows the current state now.",
+    "tempo_range": "The tempo must be between 1.0 and {0}.",
+    "not_a_track": "{0} is not a track.",
+    "changed_while_adding": "The tonie was changed elsewhere while {0} was added. Save again.",
+    "changed_elsewhere": "The tonie was changed elsewhere in the meantime ({0}). Save again.",
+    "could_not_read": "{0} could not be read from your music files.",
+    "save_failed": "Saving failed: {0}"
+  },
+  "menu_actions": {
+    "add": {
+      "label": "Add to Creative Tonie"
+    }
+  },
+  "page": {
+    "label": "Creative Tonies"
+  },
+  "config_actions": {
+    "added": "Added {0} track(s) to the draft of {1}. Open \"Creative Tonies\" in the main menu to check and save it.",
+    "added_some": "Added {0} track(s) to the draft of {1}, left out {2} that are not in your own music files. Open \"Creative Tonies\" in the main menu to check and save it."
+  },
+  "page_texts": {
+    "title": "Creative Tonies",
+    "subtitle": "Put tracks of your own music files on your Creative Tonies. Changes stay in a draft until you save.",
+    "refresh": "Reload from the Tonie Cloud",
+    "connecting": "Connecting to the Tonie Cloud…",
+    "no_tonies": "This account has no Creative Tonie.",
+    "expired": "This page has expired. Open it again from the main menu of Music Assistant.",
+    "scroll_left": "Scroll left",
+    "scroll_right": "Scroll right",
+    "card": {
+      "converting": "being converted by the Tonie Cloud",
+      "usage": "{0} of {1} min",
+      "saving": "saving",
+      "failed": "failed",
+      "changed": "changed"
+    },
+    "library": {
+      "title": "Library",
+      "album": "Albums",
+      "playlist": "Playlists",
+      "artist": "Artists",
+      "track": "Tracks",
+      "search": "Search your library",
+      "back": "Back",
+      "add": "Add {0} to the tonie",
+      "add_all": "Add all",
+      "empty": "Nothing here",
+      "more": "Load more",
+      "own_files_only": "Only your own music files"
+    },
+    "draft": {
+      "capacity": "{0} of {1} min · {2} of {3} chapters",
+      "new": "new",
+      "transcoding": "converting",
+      "empty": "No chapters yet. Add tracks from the library.",
+      "discard": "Discard",
+      "save": "Save",
+      "select": "Select {0}",
+      "move_up": "Move up",
+      "move_down": "Move down",
+      "rename": "Rename",
+      "rename_title": "Rename chapter",
+      "remove": "Remove",
+      "cancel": "Cancel"
+    },
+    "selection": {
+      "all": "Select all",
+      "count": "{0} selected",
+      "hint": "Click selects, Ctrl adds, Shift selects a range"
+    },
+    "tempo": {
+      "label": "Tempo of new tracks",
+      "normal": "normal",
+      "faster": "+{0} % faster",
+      "fit": "Fits at +{0} %",
+      "too_long": "Too long, even at +{0} %"
+    },
+    "status": {
+      "queued": "Waiting to save…",
+      "chapters": "Setting the chapters…",
+      "uploading": "Uploading {0} of {1}: {2}",
+      "failed": "Saving failed: {0}",
+      "saved": "Saved",
+      "changed": "Not saved yet · {0} new"
+    },
+    "toast": {
+      "added": "Added {0} track(s) to the draft of {1}",
+      "skipped": "Left out {0} track(s) that are not in your own music files",
+      "discarded": "Changes discarded",
+      "saving": "Saving started",
+      "saved": "Saved. The Toniebox gets the changes the next time it syncs.",
+      "refreshed": "Creative Tonies reloaded",
+      "conflict": "The draft was changed elsewhere in the meantime. It shows the current state now."
+    }
+  }
+}

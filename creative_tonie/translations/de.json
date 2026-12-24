@@ -1,0 +1,129 @@
+{
+  "manifest": {
+    "name": "Creative Tonie",
+    "description": "Bringt Titel deiner eigenen Musikdateien auf offizielle Kreativ-Tonies (Toniebox), über dein mytonies-Konto und die inoffizielle Schnittstelle der Tonie Cloud, die auch die mytonies-App nutzt; nicht für TeddyCloud gedacht. Hochgeladen werden nur Titel deiner eigenen Musikdateien, nie Audio eines Streamingdienstes. Die Seite zeigt deine Bibliothek und die Kapitel eines Tonies nebeneinander: hinzufügen, umbenennen, entfernen und umsortieren, dann speichern. Neue Titel können bis zu 15 % schneller laufen, ohne dass sich die Tonhöhe ändert, damit etwas mehr auf einen Tonie passt."
+  },
+  "menu_actions": {
+    "add": {
+      "label": "Zum Kreativ-Tonie hinzufügen"
+    }
+  },
+  "page": {
+    "label": "Kreativ-Tonies"
+  },
+  "config_entries": {
+    "username": {
+      "label": "E-Mail-Adresse",
+      "description": "Die E-Mail-Adresse deines mytonies-Kontos."
+    },
+    "password": {
+      "label": "Passwort",
+      "description": "Das Passwort deines mytonies-Kontos."
+    }
+  },
+  "setup_flow": {
+    "user": {
+      "title": "Bei der Tonie Cloud anmelden",
+      "description": "Melde dich mit deinem mytonies-Konto an. Dieses Plugin ist für offizielle Kreativ-Tonies in der Tonie Cloud, nicht für TeddyCloud. Es nutzt die inoffizielle Schnittstelle der Tonie Cloud, die auch die mytonies-App verwendet. Deine Kreativ-Tonies verwaltest du dann auf der Seite „Kreativ-Tonies“ im Hauptmenü. Auf einen Tonie kommen nur Titel deiner eigenen Musikdateien."
+    },
+    "abort": {
+      "no_tonies": "Dieses mytonies-Konto hat keinen Kreativ-Tonie. Füge zuerst einen in der mytonies-App hinzu."
+    }
+  },
+  "errors": {
+    "login_failed": "Die Anmeldung bei der Tonie Cloud ist fehlgeschlagen. Prüfe E-Mail-Adresse und Passwort.",
+    "cloud_unreachable": "Die Tonie Cloud ist nicht erreichbar. Versuche es später noch einmal.",
+    "no_tonies": "Dieses Konto hat keinen Kreativ-Tonie.",
+    "no_tracks": "{0} hat keine abspielbaren Titel.",
+    "no_own_files": "{0} ist nicht in deinen eigenen Musikdateien. Auf einen Kreativ-Tonie kommen nur Titel deiner eigenen Dateien.",
+    "too_long": "{0} wäre {1} Minuten lang, fasst aber nur {2} Minuten.",
+    "too_many_chapters": "{0} hätte {1} Kapitel, fasst aber nur {2}.",
+    "saving": "{0} wird gerade gespeichert. Warte, bis das Speichern fertig ist.",
+    "draft_changed": "Der Entwurf wurde inzwischen geändert. Er zeigt jetzt den aktuellen Stand.",
+    "tempo_range": "Das Tempo muss zwischen 1,0 und {0} liegen.",
+    "not_a_track": "{0} ist kein Titel.",
+    "changed_while_adding": "Der Tonie wurde woanders geändert, während {0} hinzugefügt wurde. Speichere noch einmal.",
+    "changed_elsewhere": "Der Tonie wurde inzwischen woanders geändert ({0}). Speichere noch einmal.",
+    "could_not_read": "{0} konnte nicht aus deinen Musikdateien gelesen werden.",
+    "save_failed": "Speichern fehlgeschlagen: {0}"
+  },
+  "config_actions": {
+    "added": "{0} Titel zum Entwurf von {1} hinzugefügt. Öffne „Kreativ-Tonies“ im Hauptmenü, um ihn zu prüfen und zu speichern.",
+    "added_some": "{0} Titel zum Entwurf von {1} hinzugefügt, {2} weggelassen, die nicht in deinen eigenen Musikdateien sind. Öffne „Kreativ-Tonies“ im Hauptmenü, um ihn zu prüfen und zu speichern."
+  },
+  "page_texts": {
+    "title": "Kreativ-Tonies",
+    "subtitle": "Bring Titel deiner eigenen Musikdateien auf deine Kreativ-Tonies. Änderungen bleiben im Entwurf, bis du speicherst.",
+    "refresh": "Neu aus der Tonie Cloud laden",
+    "connecting": "Verbinde mit der Tonie Cloud …",
+    "no_tonies": "Dieses Konto hat keinen Kreativ-Tonie.",
+    "expired": "Diese Seite ist abgelaufen. Öffne sie wieder über das Hauptmenü von Music Assistant.",
+    "scroll_left": "Nach links blättern",
+    "scroll_right": "Nach rechts blättern",
+    "card": {
+      "converting": "wird von der Tonie Cloud umgewandelt",
+      "usage": "{0} von {1} min",
+      "saving": "speichert",
+      "failed": "fehlgeschlagen",
+      "changed": "geändert"
+    },
+    "library": {
+      "title": "Bibliothek",
+      "album": "Alben",
+      "playlist": "Playlists",
+      "artist": "Künstler",
+      "track": "Titel",
+      "search": "Bibliothek durchsuchen",
+      "back": "Zurück",
+      "add": "{0} zum Tonie hinzufügen",
+      "add_all": "Alle hinzufügen",
+      "empty": "Hier ist nichts",
+      "more": "Mehr laden",
+      "own_files_only": "Nur deine eigenen Musikdateien"
+    },
+    "draft": {
+      "capacity": "{0} von {1} min · {2} von {3} Kapiteln",
+      "new": "neu",
+      "transcoding": "wird umgewandelt",
+      "empty": "Noch keine Kapitel. Füge Titel aus der Bibliothek hinzu.",
+      "discard": "Verwerfen",
+      "save": "Speichern",
+      "select": "{0} auswählen",
+      "move_up": "Nach oben",
+      "move_down": "Nach unten",
+      "rename": "Umbenennen",
+      "rename_title": "Kapitel umbenennen",
+      "remove": "Entfernen",
+      "cancel": "Abbrechen"
+    },
+    "selection": {
+      "all": "Alle auswählen",
+      "count": "{0} ausgewählt",
+      "hint": "Klick wählt aus, Strg fügt hinzu, Umschalt wählt einen Bereich"
+    },
+    "tempo": {
+      "label": "Tempo neuer Titel",
+      "normal": "normal",
+      "faster": "+{0} % schneller",
+      "fit": "Passt bei +{0} %",
+      "too_long": "Zu lang, selbst bei +{0} %"
+    },
+    "status": {
+      "queued": "Wartet auf das Speichern …",
+      "chapters": "Setze die Kapitel …",
+      "uploading": "Lade {0} von {1} hoch: {2}",
+      "failed": "Speichern fehlgeschlagen: {0}",
+      "saved": "Gespeichert",
+      "changed": "Noch nicht gespeichert · {0} neu"
+    },
+    "toast": {
+      "added": "{0} Titel zum Entwurf von {1} hinzugefügt",
+      "skipped": "{0} Titel weggelassen, die nicht in deinen eigenen Musikdateien sind",
+      "discarded": "Änderungen verworfen",
+      "saving": "Speichern gestartet",
+      "saved": "Gespeichert. Die Toniebox holt die Änderungen beim nächsten Synchronisieren.",
+      "refreshed": "Kreativ-Tonies neu geladen",
+      "conflict": "Der Entwurf wurde inzwischen woanders geändert. Er zeigt jetzt den aktuellen Stand."
+    }
+  }
+}
