@@ -4,7 +4,8 @@ Puts tracks of the user's own music files on the official Creative Tonies (Tonie
 mytonies account, through the Tonie Cloud (not TeddyCloud). The plugin serves a page of its
 own, "Creative Tonies" in the main menu of the app: the library on the left, the chapters of the
 selected tonie on the right. The menu action "Add to Creative Tonie" of an album, artist,
-playlist or track adds its tracks to the draft of the last used tonie.
+playlist or track adds its tracks to the draft of the last used tonie, and the app then opens
+the page at that tonie (`open_page`, servers from 2.12.0b3; older ones only show the message).
 
 ## Own files only
 
@@ -76,12 +77,17 @@ check counts the new tracks at the tempo of the draft.
 
 The server serves the page sandboxed (an opaque origin) under a secret address it hands to the
 user who opens it from the main menu, and runs every request of it as that user; opening it needs
-`library.write`, as does the menu action. `page.py` answers the requests: the files in `web/`, the
-images by token (`img/<token>`, so the page can not make the server read a path it likes), and a
+`library.write`, as does the menu action. The app shows it in a frame that runs only inline
+scripts and styles and relays every `fetch` of the page; older apps open the address in a tab.
+So `page.py` serves `web/` as one document, with `style.css` and `app.js` put into
+`index.html`; the page fetches its images and shows them as `blob:` addresses, sends the
+language of the browser as `lang` (the app relays no headers of the browser), takes the colours
+of the app from its `--ma-*` variables and, inside the app, names the selected tonie in the
+app's header. `page.py` answers: the page, the images by token (`img/<token>`, so the page can not make the server read a path it likes), and a
 small JSON API under `api/`. Reading: `tonies`, `draft`, `library`, `children`, `texts`, `wait`.
 Changing, only by POST (the JSON as text/plain, so the sandboxed page needs no CORS preflight):
 `draft/update`, `draft/add`, `draft/discard`, `save`. An error answers with its text in the
-language of the browser (`Accept-Language`); an edit of an outdated draft answers 409.
+language of the page (`lang`, else `Accept-Language`); an edit of an outdated draft answers 409.
 
 The page sends one change at a time and shows the draft the server answers with; while a change,
 a save or a discard is on its way, it can not edit the draft or add to it. The server refuses an

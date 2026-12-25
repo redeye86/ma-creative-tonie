@@ -2,8 +2,10 @@
 The page of the plugin: its files, its images and the small JSON API it talks to.
 
 The server serves the page sandboxed under a secret address bound to the user who opened it,
-and runs every request of it as that user. The page only talks to its own address: ``api/...``
-for the commands, ``img/<token>`` for images.
+and runs every request of it as that user. The app shows it in a frame that only runs inline
+scripts and styles, so the page is one document with its script and style put in. The page only
+talks to its own address: ``api/...`` for the commands, ``img/<token>`` for images, which it
+fetches and shows as ``blob:`` addresses.
 """
 
 from __future__ import annotations
@@ -29,11 +31,9 @@ if TYPE_CHECKING:
     from .provider import CreativeTonieProvider
 
 WEB_DIR: Final = Path(__file__).parent / "web"
-STATIC_FILES: Final = {
-    "": ("index.html", "text/html"),
-    "app.js": ("app.js", "text/javascript"),
-    "style.css": ("style.css", "text/css"),
-}
+# where index.html takes in the style and the script
+STYLE_LINK: Final = '<link rel="stylesheet" href="style.css">'
+SCRIPT_TAG: Final = '<script src="app.js"></script>'
 IMAGE_TYPES: Final = {b"\x89PNG": "image/png", b"\xff\xd8": "image/jpeg", b"RIFF": "image/webp"}
 THUMB_SIZE: Final = 160
 # the texts of the page, under page_texts in strings.json
@@ -56,6 +56,7 @@ class PageServer:
         self.provider = provider
         self.mass = provider.mass
         self._text_keys: list[str] | None = None
+        self._document: bytes | None = None
 
     async def handle(self, request: web.Request, path: str) -> web.StreamResponse:
         """
@@ -64,10 +65,10 @@ class PageServer:
         :param request: The request.
         :param path: The path below the address of the page.
         """
-        if path in STATIC_FILES:
-            name, content_type = STATIC_FILES[path]
-            body = await asyncio.to_thread((WEB_DIR / name).read_bytes)
-            return web.Response(body=body, content_type=content_type, charset="utf-8")
+        if path == "":
+            if self._document is None:
+                self._document = await asyncio.to_thread(_document)
+            return web.Response(body=self._document, content_type="text/html", charset="utf-8")
         if path.startswith("img/"):
             return await self._image(path.removeprefix("img/"))
         if not path.startswith("api/"):
@@ -189,9 +190,27 @@ async def _body(request: web.Request) -> dict[str, Any]:
     return body
 
 
+def _document() -> bytes:
+    """Return the page as one document, with its style and its script put in."""
+    page = (WEB_DIR / "index.html").read_text(encoding="utf-8")
+    style = (WEB_DIR / "style.css").read_text(encoding="utf-8")
+    script = (WEB_DIR / "app.js").read_text(encoding="utf-8")
+    if "</" in style or "</script" in script.lower():
+        msg = "the style or the script of the page closes its tag"
+        raise RuntimeError(msg)
+    page = page.replace(STYLE_LINK, f"<style>\n{style}</style>")
+    page = page.replace(SCRIPT_TAG, f"<script>\n{script}</script>")
+    return page.encode()
+
+
 def _locale(request: web.Request) -> str | None:
-    """Return the first language the browser asks for, such as "de_DE"."""
-    header = request.headers.get("Accept-Language", "")
+    """
+    Return the language of the page, such as "de_DE".
+
+    The page sends the language of the browser as ``lang``, as the app does not pass on the
+    headers of the browser; without it the first language of ``Accept-Language`` counts.
+    """
+    header = request.query.get("lang") or request.headers.get("Accept-Language") or ""
     first = header.split(",", 1)[0].split(";", 1)[0].strip()
     if not first or first == "*" or not first.replace("-", "").isalnum():
         return None

@@ -3,7 +3,7 @@
   "domain": "creative_tonie",
   "stage": "alpha",
   "name": "Creative Tonie",
-  "description": "Put tracks of your own music files on official Creative Tonies (Toniebox) through your mytonies account and the unofficial Tonie Cloud interface the mytonies app uses; not meant for TeddyCloud. Only tracks of your own music files are uploaded, never audio of a streaming service. Its page shows your library and the chapters of a tonie side by side: add, rename, remove and reorder them, then save. New tracks can play up to 15 % faster without changing the pitch, so a little more fits on a tonie.",
+  "description": "Put tracks of your own music files on official Creative Tonies (Toniebox) through your mytonies account and the unofficial Tonie Cloud interface the mytonies app uses; not meant for TeddyCloud. Only tracks of your own music files are uploaded, never audio of a streaming service. Its page shows your library and the chapters of a tonie side by side: add, rename, remove and reorder them, then save. \"Add to Creative Tonie\" in the menu of an album, artist, playlist or track adds its tracks to the draft of the tonie used last. New tracks can play up to 15 % faster without changing the pitch, so a little more fits on a tonie.",
   "codeowners": ["@redeye86"],
   "requirements": [],
   "documentation": "https://github.com/redeye86/ma-creative-tonie#readme",

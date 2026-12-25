@@ -73,17 +73,19 @@ def _json(response: web.Response) -> Any:
     return json.loads(response.text)
 
 
-async def test_the_page_and_its_files_are_served() -> None:
-    """The page, its script and its style come from the web folder; nothing else does."""
+async def test_the_page_comes_as_one_document() -> None:
+    """The frame of the app only runs inline scripts and styles: both are put into the page."""
     prov = await _page_provider()
 
     page = await prov.handle_page_request(_request(), "")
-    script = await prov.handle_page_request(_request(), "app.js")
 
     assert page.content_type == "text/html"
-    assert b"app.js" in page.body
-    assert script.content_type == "text/javascript"
-    for path in ("../provider.py", "web/app.js", "manifest.json", "api/unknown"):
+    assert isinstance(page.body, bytes)
+    assert b'src="app.js"' not in page.body
+    assert b'href="style.css"' not in page.body
+    assert b"function followChanges" in page.body
+    assert b"--ma-background" in page.body
+    for path in ("app.js", "style.css", "../provider.py", "web/app.js", "manifest.json", "api/x"):
         with pytest.raises(web.HTTPNotFound):
             await prov.handle_page_request(_request(), path)
 
@@ -181,6 +183,12 @@ def test_the_locale_is_the_first_language_of_the_browser(header: str, locale: st
     assert page_module._locale(_request(language=header)) == locale
 
 
+def test_the_language_the_page_sends_comes_first() -> None:
+    """The app passes on no headers of the browser, so the page sends its language itself."""
+    assert page_module._locale(_request(query={"lang": "de-AT"}, language="en")) == "de_AT"
+    assert page_module._locale(_request(query={"lang": "x/y"}, language="en")) is None
+
+
 async def test_a_page_waits_for_the_next_change() -> None:
     """Asking for changes answers at once when the page is behind, and else on the next one."""
     prov = await _page_provider()
@@ -232,6 +240,8 @@ async def test_the_menu_action_adds_to_the_last_used_tonie() -> None:
 
     assert result is not None
     assert (result.translation_key, result.translation_args) == ("added_some", ["1", "Lion", "1"])
+    # the app opens the page at that tonie, the slash of its key encoded in the query
+    assert result.open_page == "?tonie=" + KEY.replace("/", "%2F")
     draft = await prov.get_draft(KEY)
     assert [e["title"] for e in draft["entries"]] == ["Lullaby", "Story", "mine"]
 
@@ -244,6 +254,7 @@ async def test_the_menu_action_tells_when_everything_was_added() -> None:
 
     assert result is not None
     assert (result.translation_key, result.translation_args) == ("added", ["1", "Lion"])
+    assert result.open_page is not None
 
 
 def _album(name: str, *instances: str) -> Album:
@@ -306,3 +317,22 @@ async def test_inside_an_artist_only_the_albums_of_own_files_show() -> None:
 
     assert result["name"] == "Band"
     assert [row["name"] for row in result["items"]] == ["Own"]
+
+
+def test_the_server_lets_the_app_open_the_page_at_a_tonie() -> None:
+    """The server only passes on a path that stays inside the page: the one of the action does."""
+    from music_assistant.helpers import action_result  # noqa: PLC0415 - the server's own check
+
+    assert action_result._is_relative_page_path("?tonie=" + KEY.replace("/", "%2F"))
+
+
+async def test_an_older_server_only_gets_the_message(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A server before 2.12.0b3 does not know open_page: the action answers without it."""
+    monkeypatch.setattr("music_assistant.providers.creative_tonie.provider.CAN_OPEN_PAGE", False)
+    prov = await _page_provider(tracks=[_track("mine", 60, "filesystem_local")])
+
+    result = await prov.handle_menu_action("add", "library://track/mine", None)
+
+    assert result is not None
+    assert result.translation_key == "added"
+    assert result.open_page is None

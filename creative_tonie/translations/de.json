@@ -1,7 +1,7 @@
 {
   "manifest": {
     "name": "Creative Tonie",
-    "description": "Bringt Titel deiner eigenen Musikdateien auf offizielle Kreativ-Tonies (Toniebox), über dein mytonies-Konto und die inoffizielle Schnittstelle der Tonie Cloud, die auch die mytonies-App nutzt; nicht für TeddyCloud gedacht. Hochgeladen werden nur Titel deiner eigenen Musikdateien, nie Audio eines Streamingdienstes. Die Seite zeigt deine Bibliothek und die Kapitel eines Tonies nebeneinander: hinzufügen, umbenennen, entfernen und umsortieren, dann speichern. Neue Titel können bis zu 15 % schneller laufen, ohne dass sich die Tonhöhe ändert, damit etwas mehr auf einen Tonie passt."
+    "description": "Bringt Titel deiner eigenen Musikdateien auf offizielle Kreativ-Tonies (Toniebox), über dein mytonies-Konto und die inoffizielle Schnittstelle der Tonie Cloud, die auch die mytonies-App nutzt; nicht für TeddyCloud gedacht. Hochgeladen werden nur Titel deiner eigenen Musikdateien, nie Audio eines Streamingdienstes. Die Seite zeigt deine Bibliothek und die Kapitel eines Tonies nebeneinander: hinzufügen, umbenennen, entfernen und umsortieren, dann speichern. „Zum Kreativ-Tonie hinzufügen“ im Menü eines Albums, Künstlers, einer Playlist oder eines Titels fügt dessen Titel dem Entwurf des zuletzt benutzten Tonies hinzu. Neue Titel können bis zu 15 % schneller laufen, ohne dass sich die Tonhöhe ändert, damit etwas mehr auf einen Tonie passt."
   },
   "menu_actions": {
     "add": {
@@ -48,8 +48,8 @@
     "save_failed": "Speichern fehlgeschlagen: {0}"
   },
   "config_actions": {
-    "added": "{0} Titel zum Entwurf von {1} hinzugefügt. Öffne „Kreativ-Tonies“ im Hauptmenü, um ihn zu prüfen und zu speichern.",
-    "added_some": "{0} Titel zum Entwurf von {1} hinzugefügt, {2} weggelassen, die nicht in deinen eigenen Musikdateien sind. Öffne „Kreativ-Tonies“ im Hauptmenü, um ihn zu prüfen und zu speichern."
+    "added": "{0} Titel zum Entwurf von {1} hinzugefügt. Prüfe und speichere ihn auf der Seite „Kreativ-Tonies“.",
+    "added_some": "{0} Titel zum Entwurf von {1} hinzugefügt, {2} weggelassen, die nicht in deinen eigenen Musikdateien sind. Prüfe und speichere ihn auf der Seite „Kreativ-Tonies“."
   },
   "page_texts": {
     "title": "Kreativ-Tonies",

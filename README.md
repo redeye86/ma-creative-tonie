@@ -9,7 +9,11 @@ left, the chapters of a tonie on the right. Add albums, playlists or tracks, ren
 reorder chapters; everything stays in a draft until you save. Each tonie shows how full it is,
 and new tracks can play up to 15 % faster without changing the pitch, so a little more fits. In
 the menu of an album, artist, playlist or track, "Add to Creative Tonie" adds its tracks to the
-draft of the tonie you used last.
+draft of the tonie you used last and opens the page at that tonie.
+
+From Music Assistant 2.12 on, the page opens inside the app. Older versions open it in a tab of
+its own and, after "Add to Creative Tonie", only say what was added: everything else works the
+same.
 
 ## Only your own music files
 

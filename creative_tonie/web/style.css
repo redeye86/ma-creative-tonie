@@ -1,28 +1,29 @@
-/* Colours and shapes after the Music Assistant app: dark by default, light when the system asks */
+/* Colours and shapes of the Music Assistant app: inside the app it hands its theme to the page
+   as --ma-* variables; in a window of its own the page is dark, or light when the system asks */
 :root {
-  --background: #141414;
-  --card: #1e1e1e;
-  --accent: rgba(255, 255, 255, .06);
-  --muted: rgba(255, 255, 255, .6);
-  --foreground: #f5f5f5;
-  --border: rgba(255, 255, 255, .1);
-  --primary: #03a9f4;
-  --primary-foreground: #ffffff;
-  --primary-soft: rgba(3, 169, 244, .15);
-  --danger: #ef4444;
+  --background: var(--ma-background, #181818);
+  --card: var(--ma-card, #232323);
+  --accent: var(--ma-accent, #2d2d2d);
+  --muted: var(--ma-muted-foreground, #a0a0a0);
+  --foreground: var(--ma-foreground, #ffffff);
+  --border: var(--ma-border, #3d3d3d);
+  --primary: var(--ma-primary, #03a9f4);
+  --primary-foreground: var(--ma-primary-foreground, #ffffff);
+  --primary-soft: color-mix(in srgb, var(--primary) 15%, transparent);
+  --danger: var(--ma-destructive, #ef4444);
   --warning: #f59e0b;
-  --radius: 12px;
+  --radius: var(--ma-radius, 12px);
+  --font: var(--ma-font-family, Roboto, system-ui, -apple-system, "Segoe UI", sans-serif);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-ma-scheme]) {
     --background: #f4f4f5;
     --card: #ffffff;
-    --accent: rgba(0, 0, 0, .05);
-    --muted: rgba(0, 0, 0, .58);
+    --accent: #f0f0f1;
+    --muted: #6b6b70;
     --foreground: #18181b;
-    --border: rgba(0, 0, 0, .1);
-    --primary-soft: rgba(3, 169, 244, .13);
+    --border: #e2e2e5;
     color-scheme: light;
   }
 }
@@ -31,7 +32,7 @@
 html, body { height: 100%; }
 body {
   margin: 0; background: var(--background); color: var(--foreground);
-  font: 14px/1.4 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 14px/1.4 var(--font);
 }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -48,6 +49,11 @@ button:disabled { cursor: default; opacity: .45; }
   display: flex; flex-direction: column; gap: 12px; height: 100%;
   padding: 16px 24px; overflow: hidden;
 }
+/* inside the app its header names the page and the tonie */
+.in-app .heading { display: none; }
+.in-app #app { padding-top: 4px; }
+.in-app .top { position: absolute; top: 4px; right: 16px; z-index: 2; }
+.in-app .strip { margin-right: 44px; }
 .message { margin: 40px auto; max-width: 480px; text-align: center; color: var(--muted); }
 
 /* header */

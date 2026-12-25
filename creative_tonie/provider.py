@@ -19,9 +19,10 @@ import shutil
 import tempfile
 import time
 from collections.abc import Awaitable
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Final
+from urllib.parse import quote
 
 from aiohttp import ClientError
 from music_assistant_models.config_entries import ConfigActionResult
@@ -55,6 +56,8 @@ if TYPE_CHECKING:
     from music_assistant_models.translations import TranslatableText
 
 # the menu action of a media item, as named in the manifest
+# whether the server can open the page from the result of an action (since 2.12.0b3)
+CAN_OPEN_PAGE: Final = "open_page" in {f.name for f in fields(ConfigActionResult)}
 ACTION_ADD = "add"
 # a request for changes of the page is answered after this long at the latest
 WAIT_TIMEOUT = 25.0
@@ -178,6 +181,8 @@ class CreativeTonieProvider(PluginProvider):
         """
         Add the tracks of an album, artist, playlist or track to the draft of the last used tonie.
 
+        The app then opens the page at that tonie; an app that can not shows only the message.
+
         :param action_id: The id of the menu action in the manifest.
         :param uri: The media item the action was chosen for.
         :param player_id: Not used: the action needs no player.
@@ -187,17 +192,21 @@ class CreativeTonieProvider(PluginProvider):
         result = await self.add_to_draft([uri])
         name = self._tonies[result["tonie"]].name
         args = [str(result["added"]), name]
+        # servers before 2.12.0b3 can not open a page from an action, and only show the message
+        page = {"open_page": f"?tonie={quote(result['tonie'], safe='')}"} if CAN_OPEN_PAGE else {}
         if result["skipped"]:
             args.append(str(result["skipped"]))
             return ConfigActionResult(
                 message=f"Added {args[0]} track(s) to the draft of {name}, left out {args[2]}",
                 translation_key="added_some",
                 translation_args=args,
+                **page,
             )
         return ConfigActionResult(
             message=f"Added {args[0]} track(s) to the draft of {name}",
             translation_key="added",
             translation_args=args,
+            **page,
         )
 
     # --- commands of the page ---

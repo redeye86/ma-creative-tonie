@@ -1,7 +1,7 @@
 {
   "manifest": {
     "name": "Creative Tonie",
-    "description": "Put tracks of your own music files on official Creative Tonies (Toniebox) through your mytonies account and the unofficial Tonie Cloud interface the mytonies app uses; not meant for TeddyCloud. Only tracks of your own music files are uploaded, never audio of a streaming service. Its page shows your library and the chapters of a tonie side by side: add, rename, remove and reorder them, then save. New tracks can play up to 15 % faster without changing the pitch, so a little more fits on a tonie."
+    "description": "Put tracks of your own music files on official Creative Tonies (Toniebox) through your mytonies account and the unofficial Tonie Cloud interface the mytonies app uses; not meant for TeddyCloud. Only tracks of your own music files are uploaded, never audio of a streaming service. Its page shows your library and the chapters of a tonie side by side: add, rename, remove and reorder them, then save. \"Add to Creative Tonie\" in the menu of an album, artist, playlist or track adds its tracks to the draft of the tonie used last. New tracks can play up to 15 % faster without changing the pitch, so a little more fits on a tonie."
   },
   "config_entries": {
     "username": {
@@ -48,8 +48,8 @@
     "label": "Creative Tonies"
   },
   "config_actions": {
-    "added": "Added {0} track(s) to the draft of {1}. Open \"Creative Tonies\" in the main menu to check and save it.",
-    "added_some": "Added {0} track(s) to the draft of {1}, left out {2} that are not in your own music files. Open \"Creative Tonies\" in the main menu to check and save it."
+    "added": "Added {0} track(s) to the draft of {1}. Check and save it on the page \"Creative Tonies\".",
+    "added_some": "Added {0} track(s) to the draft of {1}, left out {2} that are not in your own music files. Check and save it on the page \"Creative Tonies\"."
   },
   "page_texts": {
     "title": "Creative Tonies",

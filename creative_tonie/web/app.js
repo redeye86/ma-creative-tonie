@@ -1,6 +1,10 @@
 // The page of the Creative Tonie plugin: the library on the left, the draft of a tonie on the
 // right. It runs sandboxed and only talks to its own address: api/... and img/<token>.
 //
+// In the app it is shown in a frame that loads nothing by itself: requests go through fetch,
+// which the app relays, images come as blob: addresses, and window.musicAssistant is there.
+// In a window of its own (older apps) it works the same, without window.musicAssistant.
+//
 // Every change goes to the server one at a time and the page shows the draft the server sends
 // back; while a change is on its way the draft can not be edited. The server refuses a change
 // made on an outdated draft, and the page then shows the current one.
@@ -15,6 +19,12 @@ const RETRY_MS = 5000;
 const TEMPO_STEPS = [1, 1.03, 1.05, 1.08, 1.1, 1.15];
 const TEMPO_PRECISION = 100;
 const KINDS = ["album", "playlist", "artist", "track"];
+// the app relays no headers of the browser, so the page tells its language itself
+const LANGUAGE = encodeURIComponent(navigator.language || "");
+// the app, when the page is shown inside it
+const app = window.musicAssistant;
+// the tonie a menu action of the app opened the page at
+const OPENED_AT = new URL(document.baseURI).searchParams.get("tonie");
 
 const state = {
   texts: {},
@@ -67,7 +77,8 @@ async function request(path, body) {
     headers: { "Content-Type": "text/plain" },
     body: JSON.stringify(body),
   };
-  const response = await fetch("api/" + path, options);
+  const separator = path.includes("?") ? "&" : "?";
+  const response = await fetch(`api/${path}${separator}lang=${LANGUAGE}`, options);
   if (response.status === 410) {
     showExpired();
     throw new RequestError(t("expired"), 410, false);
@@ -119,12 +130,33 @@ const minutes = (seconds) => Math.round(seconds / SECONDS_PER_MINUTE);
 const isSaving = (tonie) => !!tonie && ["queued", "running"].includes(tonie.job?.state);
 const activeTonie = () => state.tonies.find((tonie) => tonie.key === state.activeKey);
 
+// the blob: address of each image, by its token; an image is fetched when it comes into view
+const images = new Map();
+const imageObserver = new IntersectionObserver((seen) => {
+  for (const entry of seen) {
+    if (!entry.isIntersecting) continue;
+    imageObserver.unobserve(entry.target);
+    loadImage(entry.target);
+  }
+}, { rootMargin: "200px" });
+
+function loadImage(img) {
+  const token = img.dataset.token;
+  if (!images.has(token)) {
+    images.set(token, fetch("img/" + token)
+      .then((response) => (response.ok ? response.blob() : Promise.reject(new Error())))
+      .then((blob) => URL.createObjectURL(blob))
+      .catch(() => { images.delete(token); return null; }));
+  }
+  images.get(token).then((address) => { if (address) img.src = address; });
+}
+
 function image(token, className) {
   if (!token) return el("div", `${className} placeholder`, "♪");
   const img = el("img", className);
-  img.src = "img/" + token;
   img.alt = "";
-  img.loading = "lazy";
+  img.dataset.token = token;
+  imageObserver.observe(img);
   return img;
 }
 
@@ -185,7 +217,8 @@ async function loadTonies(refresh = false) {
   if (!state.tonies.length && !state.seen) state.seen = result.changes;
   state.tonies = result.tonies;
   if (!state.tonies.some((tonie) => tonie.key === state.activeKey)) {
-    state.activeKey = result.active;
+    const opened = state.tonies.some((tonie) => tonie.key === OPENED_AT);
+    state.activeKey = opened && !state.draft ? OPENED_AT : result.active;
     state.draft = null;
     clearSelection();
   }
@@ -219,6 +252,7 @@ function renderTonies() {
     box.append(card);
   }
   updateStripArrows();
+  app?.setTitle(activeTonie()?.name ?? "");
   box.querySelector(".tonie.selected")?.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 
@@ -703,6 +737,8 @@ async function start() {
     // the page still works, with the keys as texts
   }
   applyTexts();
+  // the app shows the name and the icon of the page above it
+  if (app) document.documentElement.classList.add("in-app");
   if (state.expired) return;
   $("#message").textContent = t("connecting");
   wire();
